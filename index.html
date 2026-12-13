@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кав'ярня РАНОК</title>
+
+  <!-- Шрифти Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       ШАПКА (HEADER)
+       ========================================== -->
+  <header class="header">
+    <div class="container header__container">
+      
+      <!-- 1. Логотип -->
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="РАНОК" class="logo__img" width="70" height="70">
+      </a>
+
+      <!-- 2. Прихований прапорець -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+      <!-- 3. Бургер-іконка -->
+      <label for="nav-toggle" class="burger" aria-label="Відкрити меню">
+        <img src="images/burger_menu.png" alt="Меню" class="burger__icon" width="32" height="32">
+      </label>
+
+      <!-- 4. Навігація -->
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">Про нас</a></li>
+          <li><a class="nav__link" href="#advantages">Переваги</a></li>
+          <li><a class="nav__link" href="#menu">Меню</a></li>
+          <li><a class="nav__link" href="#prices">Ціни</a></li>
+          <li><a class="nav__link" href="#booking">Бронювання</a></li>
+          <li><a class="nav__link" href="#gallery">Галерея</a></li>
+          <li><a class="nav__link" href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         ГОЛОВНИЙ ЕКРАН (HERO)
+         ========================================== -->
+    <section class="hero">
+      <div class="container hero__container">
+        <div class="hero__content">
+          <h1>РАНОК</h1>
+          <h3>Сніданки весь день</h3>
+          <p>Твоє затишне місце для початку дня</p>
+          <a href="#menu" class="button">МЕНЮ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ПРО НАС
+         ========================================== -->
+    <section class="about" id="about">
+      <div class="container about__container">
+        <div class="about__content">
+          <h2 class="about__title">ПРО НАС</h2>
+          <p class="about__text">
+            У кав'ярні «РАНОК» ми віримо, що ідеальний ранок не залежить від години на годиннику. Справжній ранок починається тоді, коли ви робите перший ковток запашної кави та куштуєте гарячий, щойно приготований сніданок.
+          </p>
+          <p class="about__text">
+            Ми створили це затишне місце для тих, хто любить починати день без поспіху. Незалежно від того, коли ви прокинулися — о 7:00 чи о 15:00 — у нас на вас завжди чекає свіжа шакшука, ніжні панкейки та хрусткі авокадо-тости.
+          </p>
+        </div>
+        <div class="about__image">
+          <img src="images/Rectangle 6.png" alt="Затишний інтер'єр кав'ярні біля вікна" width="420" height="520" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ПЕРЕВАГИ
+         ========================================== -->
+    <section class="advantages" id="advantages">
+      <div class="container">
+        <h2 class="advantages__title">НАШІ ПЕРЕВАГИ</h2>
+        <div class="cards">
+          
+          <article class="card">
+            <div class="card__image">
+              <img src="images/Rectangle 16.png" alt="Свіжа яєчня пашот та оладки" width="380" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__title">Сніданки весь день</h3>
+            <p class="card__text">Ніхто не має вказувати, коли вам їсти оладки чи яйця пашот. Наше меню доступне від відкриття до закриття.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__image">
+              <img src="images/Rectangle 11.png" alt="Фермерські яйця та хліб на заквасці" width="380" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__title">Артизанські інгредієнти</h3>
+            <p class="card__text">Використовуємо хліб на заквасці з місцевої пекарні, фермерські яйця та свіжі сезонні ягоди й овочі.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__image">
+              <img src="images/Rectangle 12.png" alt="Процес приготування кави спешелті" width="380" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__title">Спешелті кава</h3>
+            <p class="card__text">Свіжообсмажені зерна від найкращих українських ростерій для вашого ідеального еспресо, лате чи капучино.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦІЯ З ФОНОВИМ ЗОБРАЖЕННЯМ (PROMO)
+         ========================================== -->
+    <section class="promo" id="promo">
+      <div class="container promo__inner">
+        <h2 class="promo__title">Атмосфера, у яку хочеться повертатись</h2>
+        <p class="promo__text">Відкрийте для себе процес створення ідеального ранку</p>
+        <a href="#booking" class="button">Забронювати столик</a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         МЕНЮ
+         ========================================== -->
+    <section class="menu" id="menu">
+      <div class="container">
+        <h2 class="menu__title">МЕНЮ</h2>
+        <div class="cards">
+
+          <article class="card">
+            <div class="card__image">
+              <img src="images/Rectangle 21.png" alt="Шакшука та авокадо-тости" width="380" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__title">Яєчня & Тости</h3>
+            <p class="card__text">(Шакшука, Авокадо-тост, Яйця Бенедикт)</p>
+          </article>
+
+          <article class="card">
+            <div class="card__image">
+              <img src="images/Rectangle 20.png" alt="Панкейки з ягодами та вівсянка" width="380" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__title">Солодке & Каші</h3>
+            <p class="card__text">(Панкейки з ягодами, Вівсянка з фруктами)</p>
+          </article>
+
+          <article class="card">
+            <div class="card__image">
+              <img src="images/Rectangle 19.png" alt="Чашка авторського капучино" width="380" height="250" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__title">Напої</h3>
+            <p class="card__text">(Спешелті кава, фреші, авторські чаї)</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         МОДУЛЬ 05: ТАБЛИЦЯ З ДАНИМИ (ЦІНИ)
+         ========================================== -->
+    <section class="prices" id="prices">
+      <div class="container">
+        <h2 class="prices__title">ПРАЙС-ЛИСТ</h2>
+        
+        <div class="table-wrap">
+          <table class="price-table">
+            <caption>Ціни на популярні позиції та послуги, актуальні з 1 вересня</caption>
+            <thead>
+              <tr>
+                <th scope="col">Позиція / Послуга</th>
+                <th scope="col">Об'єм / Склад</th>
+                <th scope="col">Ціна</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Еспресо / Флет-вайт</th>
+                <td>30 мл / 180 мл (Спешелті арабіка)</td>
+                <td>80 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">Шакшука з артизанським хлібом</th>
+                <td>350 г (Фермерські яйця, томати, зелень)</td>
+                <td>220 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">Авокадо-тост із яйцем пашот</th>
+                <td>250 г (Хліб на заквасці, авокадо, спеції)</td>
+                <td>195 ₴</td>
+              </tr>
+              <tr>
+                <th scope="row">Пишні панкейки з ягодами</th>
+                <td>300 г (Свіжі ягоди, кленовий сироп)</td>
+                <td>180 ₴</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         МОДУЛЬ 05: ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ
+         ========================================== -->
+    <section class="booking" id="booking">
+      <div class="container">
+        <h2 class="booking__title">ЗАБРОНЮВАТИ СТОЛИК</h2>
+        <p class="booking__subtitle">Заповніть форму, і ми передзвонимо протягом 15 хвилин для підтвердження</p>
+        
+        <form class="form" action="https://formspree.io/f/xzergyyz" method="POST">
+          
+          <input type="hidden" name="_subject" value="Нове бронювання столика в кав'ярні РАНОК">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="form__honeypot" style="position:absolute; left:-9999px">
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Контактні дані</legend>
+
+            <label class="form__label" for="user-name">Ваше ім'я *</label>
+            <input class="form__field" type="text" id="user-name" name="name" placeholder="Олександр" required>
+
+            <label class="form__label" for="user-phone">Телефон *</label>
+            <input class="form__field" type="tel" id="user-phone" name="phone" placeholder="+380971234567" pattern="\+?[0-9]{10,13}" title="Введіть номер у форматі +380971234567" required>
+
+            <label class="form__label" for="user-email">Електронна пошта</label>
+            <input class="form__field" type="email" id="user-email" name="email" placeholder="example@domain.com">
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Деталі візиту</legend>
+
+            <label class="form__label" for="booking-date">Бажана дата</label>
+            <input class="form__field" type="date" id="booking-date" name="date">
+
+            <label class="form__label" for="zone-select">Бажана зона залу</label>
+            <select class="form__field" id="zone-select" name="zone">
+              <option value="">Не має значення</option>
+              <option value="window">Біля вікна</option>
+              <option value="main-hall">Центральний зал</option>
+              <option value="terrace">Літня тераса</option>
+            </select>
+
+            <div class="form__radio-group">
+              <span class="form__label">Спосіб зв'язку:</span>
+              <label class="form__radio-label" for="contact-call">
+                <input type="radio" id="contact-call" name="contact_method" value="call" checked>
+                Дзвінок
+              </label>
+              <label class="form__radio-label" for="contact-telegram">
+                <input type="radio" id="contact-telegram" name="contact_method" value="telegram">
+                Telegram / Viber
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Додатково</legend>
+
+            <label class="form__label" for="user-note">Коментар або побажання</label>
+            <textarea class="form__field form__textarea" id="user-note" name="note" rows="4" maxlength="500" placeholder="Кількість гостей, алергії, особливі побажання..."></textarea>
+
+            <div class="form__checkbox-wrap">
+              <input type="checkbox" id="user-agree" name="agree" required class="form__checkbox">
+              <label class="form__checkbox-label" for="user-agree">Я погоджуюсь на обробку персональних даних *</label>
+            </div>
+          </fieldset>
+
+          <button class="button form__submit" type="submit">Підтвердити бронювання</button>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ГАЛЕРЕЯ
+         ========================================== -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <h2 class="gallery__title">ГАЛЕРЕЯ</h2>
+        
+        <div class="gallery__flex">
+
+          <!-- Колонка 1: Дві картинки одна під одною -->
+          <div class="gallery__col gallery__col--double">
+            <div class="gallery__item">
+              <img src="images/Rectangle 33.png" alt="Затишний зал кав'ярні" width="280" height="280" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery__item">
+              <img src="images/Rectangle 35.png" alt="Гості за сніданком" width="280" height="280" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <!-- Колонка 2: Висока вертикальна картинка -->
+          <div class="gallery__col">
+            <div class="gallery__item">
+              <img src="images/Rectangle 34.png" alt="Філіжанка свіжої кави" width="280" height="280" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <!-- Колонка 3: Висока вертикальна картинка -->
+          <div class="gallery__col">
+            <div class="gallery__item">
+              <img src="images/Rectangle 36.png" alt="Деталі інтер'єру" width="280" height="280" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         КОНТАКТИ
+         ========================================== -->
+    <section class="contacts" id="contacts">
+      <div class="container">
+        
+        <h2 class="contacts__title">Контакти & Графік роботи</h2>
+
+        <div class="contacts__content">
+          
+          <div class="contacts__info">
+            <div class="contacts__block">
+              <h3 class="contacts__subtitle">Наша адреса</h3>
+              <p class="contacts__text">м. Львів, вул. Затишна, 5</p>
+            </div>
+
+            <div class="contacts__block">
+              <h3 class="contacts__subtitle">Години роботи</h3>
+              <p class="contacts__text">Понеділок — П’ятниця: 08:00 – 19:00</p>
+              <p class="contacts__text">Субота — Неділя: 08:30 – 20:00</p>
+            </div>
+
+            <div class="contacts__block">
+              <h3 class="contacts__subtitle">ЗВ'ЯЗОК & БРОНЮВАННЯ</h3>
+              <p class="contacts__text">Телефон / Telegram: <a href="tel:+380671234567">+380 (67) 123-45-67</a></p>
+              <p class="contacts__text">Email: <a href="mailto:hello@ranok.cafe">hello@ranok.cafe</a></p>
+            </div>
+          </div>
+
+          <div class="contacts__image">
+            <img src="images/Rectangle 23.png" alt="Фасад кав'ярні РАНОК у Львові" width="520" height="380" loading="lazy" decoding="async">
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         МОДУЛЬ 06: UI-КОМПОНЕНТИ ТА ТАРИФНІ ПАКЕТИ
+         ========================================== -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <h2 class="pricing__title">РАНKOВІ СЕТИ ТА АБОНЕМЕНТИ </h2>
+
+        <div class="pricing__grid">
+
+          <!-- Пакет 1 -->
+          <article class="plan">
+            <h3 class="plan__name">Швидкий старт</h3>
+            <p class="plan__price">165 <span>₴</span></p>
+            <ul class="plan__list">
+              <li>Спешелті еспресо або американо</li>
+              <li>Свіжий круасан з мигдалевим кремом</li>
+              <li>Подача за 5 хвилин</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#booking">Замовити сет</a>
+          </article>
+
+          <!-- Пакет 2 (Виділений) -->
+          <article class="plan plan--featured">
+            <span class="plan__badge">Найпопулярніший</span>
+            <h3 class="plan__name">Ідеальний ранок</h3>
+            <p class="plan__price">290 <span>₴</span></p>
+            <ul class="plan__list">
+              <li>Шакшука або авокадо-тост на вибір</li>
+              <li>Великий капучино чи флет-вайт</li>
+              <li>Свіжовичавлений апельсиновий фреш</li>
+              <li>Солодкий комплімент від шефа</li>
+            </ul>
+            <a class="btn btn--accent plan__btn" href="#booking">Замовити сет</a>
+          </article>
+
+          <!-- Пакет 3 -->
+          <article class="plan">
+            <h3 class="plan__name">Сніданок для двох</h3>
+            <p class="plan__price">540 <span>₴</span></p>
+            <ul class="plan__list">
+              <li>Дві основні страви зі сніданкового меню</li>
+              <li>Два кавові напої на вибір</li>
+              <li>Порція сирників з ягодами на двох</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#booking">Замовити сет</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

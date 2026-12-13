@@ -1,0 +1,976 @@
+/* ==========================================
+   1. Скидання стилів & Базові налаштування
+   ========================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box; 
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-main);
+  color: var(--ink);
+  background: #fff;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--ink);
+}
+
+img { 
+  max-width: 100%; 
+  height: auto; 
+  display: block; 
+}
+
+a { 
+  color: inherit; 
+  text-decoration: none; 
+}
+
+ul { 
+  margin: 0; 
+  padding: 0; 
+  list-style: none; 
+}
+
+
+/* ==========================================
+   2. Змінні
+   ========================================== */
+
+:root {
+  --font-main: 'Montserrat', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+  --green: #A8C9A5;
+  --yellow: #FDF1DC;
+  --ink: #4A4A4A;
+  --muted: #4A4A4A;
+  --bg-soft: #FDF1DC;
+  --gap: 24px;
+}
+
+
+/* ==========================================
+   3. Загальні компоненти
+   ========================================== */
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.card {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--bg-soft);
+  border-radius: 16px;
+}
+
+.card__image {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.card__image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+
+/* ==========================================
+   4. Типографіка
+   ========================================== */
+
+h1 { font-size: 96px; line-height: 1.1; margin: 0 0 16px; }
+h2 { font-size: 48px; line-height: 1.1; margin: 0 0 24px; text-align: center; }
+h3 { font-size: 24px; line-height: 1.1; margin: 0 0 16px; }
+
+p { 
+  font-size: 17px; 
+  line-height: 1.6; 
+  margin: 0 0 16px; 
+  color: var(--muted);
+}
+
+
+/* ==========================================
+   5. Шапка (Header)
+   ========================================== */
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 15px 0;
+  background: transparent;
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  max-width: 80px;
+  max-height: 80px;
+  overflow: hidden;
+  z-index: 102;
+}
+
+.logo__img {
+  width: 70px;
+  height: 70px;
+  max-width: 70px;
+  max-height: 70px;
+  object-fit: contain;
+  display: block;
+}
+
+.nav__list {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  color: var(--yellow, #FDF1DC);
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav__link:hover {
+  opacity: 0.8;
+}
+
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.burger {
+  display: none;
+  cursor: pointer;
+  z-index: 102;
+}
+
+.burger__icon {
+  width: 32px;
+  height: auto;
+  display: block;
+}
+
+
+/* ==========================================
+   6. Головний екран (Hero) 
+   ========================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;      
+  display: flex;
+  align-items: center;    
+  padding-top: 100px;    
+
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('images/background.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero h1,
+.hero h2,
+.hero h3,
+.hero p,
+.hero__text {
+  color: var(--yellow);
+}
+
+.hero__container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__content { 
+  max-width: 600px; 
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 36px;
+  background-color: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  border: 0;
+  border-radius: 30px;
+  margin-top: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+
+
+/* ==========================================
+   7. Секції сайту (About, Advantages, Menu, Contacts)
+   ========================================== */
+
+.about, .contacts, .booking {
+  padding: 100px 0;
+  background-color: var(--yellow);
+}
+
+.advantages, .menu, .prices {
+  padding: 100px 0;
+  background-color: var(--green);
+}
+
+.about__container, .contacts__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.about__content, .contacts__info {
+  flex: 1;
+  max-width: 640px;
+}
+
+.about__image, .contacts__image {
+  flex: 0 0 420px;
+  height: 520px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.about__image img, .contacts__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Секція з фоновим зображенням (.promo) */
+.promo {
+  position: relative;
+  background-color: #2c2c2c;
+  background-image: url('images/back.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 120px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.promo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.promo__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.promo .promo__title,
+.promo h2 {
+  color: var(--yellow);
+  margin-bottom: 16px;
+}
+
+.promo .promo__text,
+.promo p {
+  color: var(--yellow);
+  font-size: 18px;
+}
+
+.promo .button {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+
+/* ==========================================
+   8. МОДУЛЬ 05: Таблиця з даними (.prices)
+   ========================================== */
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(74, 74, 74, 0.2);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.price-table caption {
+  caption-side: bottom;
+  padding: 14px 20px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.price-table th,.price-table td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid #E2EAF3;
+}
+
+.price-table thead th {
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price-table tbody tr:nth-child(even) {
+  background: rgba(253, 241, 220, 0.3);
+}
+
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ==========================================
+   9. МОДУЛЬ 05: Форма зворотного зв'язку (.booking)
+   ========================================== */
+
+.booking__subtitle {
+  text-align: center;
+  max-width: 600px;
+  margin: -12px auto 40px;
+}
+
+.form {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.form__honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.form__group {
+  border: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+.form__legend {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.form__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form__field {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  font-family: var(--font-main);
+  font-size: 15px;
+  color: var(--ink);
+  background-color: #fff;
+  border: 1px solid #D8E0EA;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Стани фокусу та помилок */
+.form__field:focus {
+  outline: none;
+  border-color: #4A4A4A;
+  box-shadow: 0 0 0 3px rgba(168, 201, 165, 0.4);
+}
+
+.form__field:user-invalid {
+  border-color: #E5484D;
+}
+
+.form__radio-group {
+  margin-top: 10px;
+  margin-bottom: 18px;
+}
+
+.form__radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form__checkbox-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form__checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.form__checkbox-label {
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.form__submit {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--green);
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.form__submit:hover {
+  opacity: 0.9;
+}
+
+
+/* ==========================================
+   10. Секція "Галерея" (Десктоп: 3 колонки)
+   ========================================== */
+
+.gallery {
+  padding: 80px 0;
+  background-color: var(--green, #A8C9A5);
+}
+
+.gallery__title {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--ink, #4A4A4A);
+}
+
+.gallery__flex {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.gallery__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gallery__item {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gallery__col--double .gallery__item {
+  height: 240px;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+
+/* ==========================================
+   11. Адаптивні медіа-запити
+   ========================================== */
+
+/* ---- Точка 1012px: Перенос карток ---- */
+@media (max-width: 1012px) {
+  .cards {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    flex: 0 1 320px;
+  }
+}
+
+/* ---- Точка 910px: Бургер-меню ---- */
+@media (max-width: 910px) {
+  .burger {
+    display: block;
+  }
+
+  .nav-toggle:focus-visible + .burger {
+    outline: 2px solid var(--yellow, #FDF1DC);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--ink, #4A4A4A);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+    border-radius: 0 0 16px 16px;
+    visibility: hidden;
+    transform: translateY(-130%);
+    transition: transform 0.3s ease, visibility 0.3s ease;
+    z-index: 101;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 24px;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 14px 0;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(253, 241, 220, 0.1);
+  }
+
+  .nav__list li:last-child .nav__link {
+    border-bottom: none;
+  }
+
+  .nav-toggle:checked ~ .nav {
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-toggle:checked ~ .burger .burger__icon {
+    transform: rotate(90deg);
+    opacity: 0.8;
+  }
+}
+
+/* ---- Точка 690px: Елементи в один стовпчик ---- */
+@media (max-width: 690px) {
+  h1 { font-size: 42px; }
+  h2 { font-size: 32px; }
+
+  .promo, .booking, .prices {
+    padding: 64px 0;
+  }
+
+  .form {
+    padding: 24px 16px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .gallery__flex {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gallery__col {
+    width: 100%;
+  }
+
+  .gallery__item,
+  .gallery__col--double .gallery__item {
+    height: 280px;
+  }
+
+  .about__container, .contacts__content {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about__content, .contacts__info, .about__image, .contacts__image {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .about__image, .contacts__image {
+    height: 280px;
+  }
+}
+/* ==========================================
+   1. Змінні (Система дизайну)
+   ========================================== */
+:root {
+  --font-main: 'Montserrat', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+
+  --green: #A8C9A5;
+  --green-dark: #8EB88A;
+  --yellow: #FDF1DC;
+  --accent-gold: #E5B96B;
+  --ink: #4A4A4A;
+  --muted: #5F6368;
+  --bg-soft: #FAF3E6;
+  --line: #E2EAF3;
+
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-pill: 999px;
+
+  --shadow: 0 2px 6px rgba(74, 74, 74, 0.06),
+            0 18px 40px rgba(74, 74, 74, 0.12);
+}
+
+/* ==========================================
+   2. Кнопки та інтерактивні стани
+   ========================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-height: 46px;
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible,
+.button:focus-visible,
+.nav__link:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--green);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background: var(--green-dark);
+}
+
+.btn--accent {
+  background: var(--accent-gold);
+  color: var(--ink);
+}
+
+.btn--accent:hover {
+  background: #D8A855;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+  background: rgba(74, 74, 74, 0.04);
+}
+
+.pricing {
+  padding: 100px 0;
+  background-color: var(--yellow);
+}
+
+.pricing__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-4);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan:hover {
+  background: var(--bg-soft);
+  border-color: var(--green);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.plan--featured {
+  border-color: var(--accent-gold);
+  border-width: 2px;
+}
+
+.plan--featured:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.plan__badge {
+  position: absolute;
+  top: -14px;
+  left: var(--sp-4);
+  padding: 5px 14px;
+  background: var(--accent-gold);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.plan__name {
+  margin: 0 0 var(--sp-1);
+  font-size: 22px;
+}
+
+.plan__price {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--font-main);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.plan__price span {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.plan__list {
+  margin: 0 0 var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plan__list li {
+  position: relative;
+  padding-left: var(--sp-3);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.plan__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.plan__btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.card__photo-wrap {
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+
+.card__photo {
+  display: block;
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .card__photo {
+  transform: scale(1.06);
+}
+
+.faq__arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.faq[open] .faq__arrow {
+  transform: rotate(180deg);
+}
+
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__title {
+  animation: fade-up 0.5s ease-out both;
+}
+
+.hero__text {
+  animation: fade-up 0.5s ease-out 0.1s both;
+}
+
+.hero__btn {
+  animation: fade-up 0.5s ease-out 0.2s both;
+}
+
+@media (max-width: 900px) {
+  .plan {
+    flex: 1 1 100%;
+  }
+
+  .plan--featured {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .plan,
+  .card__photo,
+  .faq__arrow {
+    transition: none;
+  }
+
+  .btn:hover,
+  .plan:hover,
+  .plan--featured:hover,
+  .card:hover .card__photo,
+  .faq[open] .faq__arrow {
+    transform: none;
+  }
+
+  .hero__title,
+  .hero__text,
+  .hero__btn {
+    animation: none;
+  }
+}
