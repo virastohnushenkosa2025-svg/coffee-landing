@@ -1,4 +1,4 @@
-# \# Назва вашого сайту — односторінковий сайт
+# \# Кав'ярня «Ранок» — односторінковий сайт
 
 # 
 
@@ -6,7 +6,7 @@
 
 # 
 
-# \*\*Демо:\*\* https://username.github.io/my-site/
+# \*\*Демо:\*\* \[https://virastohnushenkosa2025-svg.github.io/coffee-landing/](https://virastohnushenkosa2025-svg.github.io/coffee-landing/)
 
 # 
 
@@ -36,9 +36,9 @@
 
 # ```text
 
-# index.html      головна сторінка
+# index.html   головна сторінка
 
-# css/style.css   усі стилі
+# style.css    усі стилі
 
-# images/         зображення
+# images/      зображення
 
